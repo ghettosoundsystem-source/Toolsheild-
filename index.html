@@ -2,199 +2,379 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ToolShield - Secure Trade Asset Registry & Insurance Dossier</title>
-    <!-- Include jsPDF library for insurance/police report generation -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#121212">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>ToolShield — Secure Trade Asset Registry &amp; Insurance Dossier</title>
+    <!-- jsPDF for Police & Insurance Dossier PDF generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         :root {
             --bg-dark: #121212;
             --surface-dark: #1e1e1e;
-            --surface-card: #2a2a2a;
+            --surface-card: #272727;
             --accent-orange: #ff9800;
-            --text-main: #f0f0f0;
-            --text-muted: #aaa;
-            --danger: #f44336;
-            --success: #4CAF50;
+            --accent-orange-hover: #ffa726;
+            --text-main: #f5f5f5;
+            --text-muted: #a8a8a8;
+            --danger: #e53935;
+            --success: #43a047;
+            --info: #1e88e5;
+            --border-subtle: #383838;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-dark);
             color: var(--text-main);
             margin: 0;
-            padding: 20px;
+            padding: 16px;
+            line-height: 1.45;
         }
 
         .container {
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto;
+            padding-bottom: 40px;
         }
 
-        /* Paywall Gate Styles */
+        /* ================= PAYWALL SCREEN ================= */
         #paywall-screen {
             background: var(--surface-dark);
             border: 2px solid var(--accent-orange);
             border-radius: 12px;
-            padding: 30px;
+            padding: 28px 22px;
             text-align: center;
-            margin-top: 40px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            margin-top: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
         }
 
         .paywall-logo {
-            font-size: 36px;
+            font-size: 34px;
             font-weight: 900;
             color: var(--accent-orange);
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
+        }
+
+        .paywall-sub {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+            margin: 0 0 18px 0;
+        }
+
+        .feature-list {
+            text-align: left;
+            background: var(--surface-card);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 18px 0;
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+
+        .feature-list div {
+            margin-bottom: 8px;
+        }
+
+        .feature-list div:last-child {
+            margin-bottom: 0;
         }
 
         .price-badge {
-            background: var(--surface-card);
-            border: 1px solid #444;
-            padding: 15px;
+            background: #171717;
+            border: 1px solid var(--accent-orange);
+            padding: 16px;
             border-radius: 8px;
-            margin: 25px 0;
+            margin: 20px 0;
         }
 
         .price-amount {
-            font-size: 32px;
-            font-weight: bold;
+            font-size: 34px;
+            font-weight: 800;
             color: var(--accent-orange);
         }
 
-        .btn-primary {
-            display: block;
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             width: 100%;
-            background: var(--accent-orange);
-            color: var(--bg-dark);
-            padding: 16px;
-            font-size: 16px;
-            font-weight: bold;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-weight: 700;
             text-transform: uppercase;
             text-decoration: none;
             border: none;
             border-radius: 6px;
             cursor: pointer;
-            box-sizing: border-box;
-            transition: opacity 0.2s;
+            transition: opacity 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: #111;
         }
 
         .btn-primary:hover {
-            opacity: 0.9;
+            background: var(--accent-orange-hover);
         }
 
-        /* Main App Dashboard Styles */
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #333;
+            color: #fff;
+            border: 1px solid #555;
+        }
+
+        .btn-sm {
+            width: auto;
+            padding: 7px 11px;
+            font-size: 12px;
+            text-transform: none;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .restore-section {
+            margin-top: 22px;
+            background: var(--surface-card);
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px dashed #555;
+            text-align: left;
+        }
+
+        .disclaimer-text {
+            font-size: 11px;
+            color: #888;
+            line-height: 1.45;
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 14px;
+            text-align: left;
+        }
+
+        /* ================= MAIN APP DASHBOARD ================= */
         #app-content {
-            display: none; /* Hidden by default until unlocked */
+            display: none;
         }
 
         header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 18px;
         }
 
-        h1 {
+        header h1 {
             color: var(--accent-orange);
             text-transform: uppercase;
-            margin-bottom: 5px;
+            letter-spacing: 1.5px;
+            margin: 0 0 4px 0;
+            font-size: 28px;
+        }
+
+        /* Cloud Backup Guardrail Banner */
+        .backup-banner {
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .backup-banner.warning {
+            background: rgba(255, 152, 0, 0.14);
+            border: 1px solid var(--accent-orange);
+        }
+
+        .backup-banner.safe {
+            background: rgba(67, 160, 71, 0.14);
+            border: 1px solid var(--success);
+        }
+
+        .backup-status-text {
+            flex: 1 1 260px;
+            font-size: 13px;
+        }
+
+        .backup-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Summary Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat-box {
+            background: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent-orange);
+            margin-top: 4px;
         }
 
         .card {
             background: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
             border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-header-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .card h3 {
+            margin: 0 0 14px 0;
+            color: var(--text-main);
+            font-size: 17px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 540px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         label {
             display: block;
             margin-bottom: 5px;
-            font-weight: bold;
+            font-weight: 600;
             color: var(--accent-orange);
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        input {
+        input, select {
             width: 100%;
-            padding: 12px;
+            padding: 11px 12px;
             background: var(--surface-card);
             border: 1px solid #444;
             color: var(--text-main);
-            border-radius: 4px;
-            box-sizing: border-box;
-            font-size: 16px;
+            border-radius: 5px;
+            font-size: 15px;
         }
 
-        input:focus {
+        input:focus, select:focus {
             outline: none;
             border-color: var(--accent-orange);
         }
 
         .tool-item {
             background: var(--surface-card);
-            padding: 12px;
+            border: 1px solid #3a3a3a;
+            padding: 13px;
             border-radius: 6px;
             margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .tool-info {
+            flex: 1;
+            min-width: 0;
+            word-break: break-word;
         }
 
         .tool-info b {
             color: var(--accent-orange);
+            font-size: 15px;
         }
 
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        .btn-pdf {
-            background: #2196F3;
-            color: white;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        .dev-bypass {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            text-decoration: underline;
-            cursor: pointer;
+        .tool-meta {
             font-size: 13px;
-            margin-top: 15px;
-            padding: 5px;
+            color: var(--text-muted);
+            margin-top: 4px;
         }
 
-        .restore-section {
-            margin-top: 20px;
-            background: var(--surface-card);
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px dashed #444;
+        .tool-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
         }
 
-        .disclaimer-text {
+        .badge-cat {
+            display: inline-block;
+            background: #171717;
+            border: 1px solid #444;
+            color: #ccc;
             font-size: 11px;
-            color: #888;
-            line-height: 1.4;
-            margin-top: 20px;
-            border-top: 1px solid #333;
-            padding-top: 15px;
-            text-align: left;
+            padding: 2px 7px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+
+        .footer-controls {
+            text-align: center;
+            margin-top: 26px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
     </style>
 </head>
@@ -205,34 +385,47 @@
         <!-- ================= PAYWALL GATE ================= -->
         <div id="paywall-screen">
             <div class="paywall-logo">ToolShield</div>
-            <p style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-size: 13px;">Secure Trade Asset Registry & Insurance Dossier</p>
-            
-            <p style="line-height: 1.6; color: #ddd; margin: 20px 0;">
-                Protect your livelihood, deter tool thieves, and generate instant police- and insurance-approved PDF inventory reports straight from your mobile device.
+            <p class="paywall-sub">Secure Trade Asset Registry &amp; Insurance Dossier</p>
+
+            <p style="line-height: 1.55; color: #ddd; margin: 14px 0;">
+                Protect your livelihood, deter tool theft, and generate instant police- and insurance-ready PDF inventory dossiers straight from your phone or laptop.
             </p>
-            
-            <div class="price-badge">
-                <div class="price-amount">£17.99</div>
-                <div style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Lifetime Access • One-Time Payment • Unlimited Vault Updates</div>
+
+            <div class="feature-list">
+                <div>&#10004; <strong>Unlimited Tool &amp; Serial Number Vault</strong> (Works offline on site)</div>
+                <div>&#10004; <strong>Instant Police &amp; Insurer PDF Dossier</strong> with policyholder details</div>
+                <div>&#10004; <strong>Cloud Vault File Backup &amp; Restore</strong> (Google Drive, iCloud, OneDrive)</div>
+                <div>&#10004; <strong>Zero Subscriptions</strong> &mdash; Pay once, own your register forever</div>
             </div>
 
-            <!-- Live Stripe Checkout Link -->
-            <a href="https://buy.stripe.com/cNifZh92l24s3Ujb4I8EM02" class="btn-primary" target="_blank">
-                Unlock Lifetime Access (£17.99)
-            </a>
-
-            <!-- Restore Purchase / Order Code Box -->
-            <div class="restore-section">
-                <label for="order-code" style="font-size: 12px; margin-bottom: 5px; color: var(--text-muted);">Already Paid? Restore Access via Order / Receipt ID</label>
-                <div style="display: flex; gap: 8px;">
-                    <input type="text" id="order-code" placeholder="e.g., cs_test_... or receipt ref" style="font-size: 14px; padding: 8px;">
-                    <button type="button" id="restore-btn" style="background: #333; color: white; border: 1px solid #555; padding: 0 14px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">Restore</button>
+            <div class="price-badge">
+                <div class="price-amount">&pound;17.99</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+                    Lifetime Access &bull; One-Time Payment &bull; Unlimited Vault Updates
                 </div>
             </div>
 
-            <!-- Developer testing bypass button for quick verification -->
-            <div>
-                <button type="button" class="dev-bypass" id="bypass-btn">[ Simulate Payment / Test App Access ]</button>
+            <!-- Live Stripe Checkout Link -->
+            <a href="https://buy.stripe.com/cNifZh92l24s3Ujb4I8EM02" class="btn btn-primary" rel="noopener">
+                Unlock Lifetime Access (&pound;17.99)
+            </a>
+
+            <!-- Restore Purchase or Cloud Backup File -->
+            <div class="restore-section">
+                <label for="order-code" style="font-size: 12px; color: #ddd;">Already Paid? Enter Stripe Receipt / Session Reference</label>
+                <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                    <input type="text" id="order-code" placeholder="e.g., cs_live_... or pi_..." style="font-size: 14px; padding: 9px;">
+                    <button type="button" id="restore-btn" class="btn btn-secondary btn-sm" style="padding: 0 16px;">Unlock</button>
+                </div>
+
+                <div style="border-top: 1px solid #3c3c3c; padding-top: 10px;">
+                    <span style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">
+                        Switched phones? Restore directly from your saved <strong>.toolshield.json</strong> cloud backup file:
+                    </span>
+                    <button type="button" id="paywall-restore-file-btn" class="btn btn-secondary btn-sm" style="width: 100%; padding: 10px;">
+                        &#128194; Restore Vault from Cloud Backup File
+                    </button>
+                </div>
             </div>
 
             <div class="disclaimer-text">
@@ -244,122 +437,479 @@
         <div id="app-content">
             <header>
                 <h1>ToolShield</h1>
-                <p style="color: var(--text-muted); font-size: 14px;">Secure Vault & Instant Insurance Dossier Generator</p>
+                <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Secure Trade Asset Vault &amp; Insurance Dossier</p>
             </header>
 
-            <!-- Add Tool Form -->
+            <!-- Cross-Device Cloud Backup Guardrail -->
+            <div id="backup-banner" class="backup-banner warning">
+                <div class="backup-status-text" id="backup-status-text">
+                    <strong>&#9888;&#65039; Cloud Backup Recommended:</strong> Save a copy to Google Drive, iCloud, or Files so you never lose your list if your phone is lost or stolen.
+                </div>
+                <div class="backup-actions">
+                    <button type="button" id="cloud-backup-btn" class="btn btn-primary btn-sm">&#9729;&#65039; Save Cloud Backup</button>
+                    <button type="button" id="cloud-restore-btn" class="btn btn-secondary btn-sm">&#128194; Restore Backup</button>
+                </div>
+            </div>
+
+            <!-- Live Inventory Totals -->
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <div class="stat-label">Logged Equipment</div>
+                    <div class="stat-value" id="stat-count">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Insured Value</div>
+                    <div class="stat-value" id="stat-total">&pound;0.00</div>
+                </div>
+            </div>
+
+            <!-- Policyholder / Owner Details (Included on PDF Report) -->
             <div class="card">
-                <h3 style="margin-top: 0; color: var(--text-main);">Log New Equipment</h3>
+                <div class="card-header-toggle" id="owner-toggle">
+                    <h3 style="margin: 0;">Owner / Business Details (For Police &amp; Insurer PDF)</h3>
+                    <span id="owner-toggle-icon" style="color: var(--accent-orange); font-size: 13px; font-weight: bold;">Edit &#9662;</span>
+                </div>
+                <div id="owner-summary" style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">
+                    Not set yet &mdash; tap Edit to add your name/company for official reports.
+                </div>
+                <form id="owner-form" style="display: none; margin-top: 14px;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="owner-name">Full Name / Trading Name</label>
+                            <input type="text" id="owner-name" placeholder="e.g., J. Smith Electrical Ltd">
+                        </div>
+                        <div class="form-group">
+                            <label for="owner-phone">Contact Phone</label>
+                            <input type="tel" id="owner-phone" placeholder="e.g., 07700 900123">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="owner-email">Contact Email</label>
+                            <input type="email" id="owner-email" placeholder="e.g., info@example.co.uk">
+                        </div>
+                        <div class="form-group">
+                            <label for="owner-postcode">Postcode / Registered Address</label>
+                            <input type="text" id="owner-postcode" placeholder="e.g., CB1 1AA">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-sm" style="width: 100%; padding: 10px;">Save Owner Details</button>
+                </form>
+            </div>
+
+            <!-- Add / Edit Tool Form -->
+            <div class="card">
+                <h3 id="form-title">Log New Equipment</h3>
                 <form id="tool-form">
-                    <div class="form-group">
-                        <label for="tool-name">Tool Name / Brand / Model</label>
-                        <input type="text" id="tool-name" placeholder="e.g., Makita DHP485 Combi Drill" required>
+                    <input type="hidden" id="edit-tool-id" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tool-name">Tool Brand &amp; Model *</label>
+                            <input type="text" id="tool-name" placeholder="e.g., Makita DHP485 Combi Drill" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tool-category">Category</label>
+                            <select id="tool-category">
+                                <option value="Power Tools">Power Tools</option>
+                                <option value="Hand Tools">Hand Tools</option>
+                                <option value="Testing &amp; Diagnostics">Testing &amp; Diagnostics</option>
+                                <option value="Batteries &amp; Chargers">Batteries &amp; Chargers</option>
+                                <option value="Ladders &amp; Access">Ladders &amp; Access</option>
+                                <option value="Site Plant &amp; Machinery">Site Plant &amp; Machinery</option>
+                                <option value="Other Equipment">Other Equipment</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tool-serial">Serial Number / Engraving ID *</label>
+                            <input type="text" id="tool-serial" placeholder="e.g., SN-98427103" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tool-value">Replacement Value (&pound;) *</label>
+                            <input type="number" id="tool-value" step="0.01" min="0" placeholder="e.g., 249.99" required>
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label for="tool-serial">Serial Number</label>
-                        <input type="text" id="tool-serial" placeholder="e.g., SN-98427103" required>
+                        <label for="tool-notes">Purchase Date / Distinguishing Marks (Optional)</label>
+                        <input type="text" id="tool-notes" placeholder="e.g., Purchased Oct 2025, yellow paint mark on base">
                     </div>
-                    <div class="form-group">
-                        <label for="tool-value">Estimated Value (£)</label>
-                        <input type="number" id="tool-value" placeholder="e.g., 250" required>
+
+                    <div style="display: flex; gap: 10px; margin-top: 14px;">
+                        <button type="submit" id="save-tool-btn" class="btn btn-success">Save to Secure Vault</button>
+                        <button type="button" id="cancel-edit-btn" class="btn btn-secondary" style="display: none; width: auto; padding: 0 18px;">Cancel</button>
                     </div>
-                    <button type="submit" class="btn-primary" style="background: var(--success); color: white; margin-top: 15px;">Save to Secure Vault</button>
                 </form>
             </div>
 
             <!-- Inventory List -->
             <div class="card">
-                <h3 style="margin-top: 0; color: var(--text-main);">Your Secured Vault</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+                    <h3 style="margin: 0;">Your Secured Vault</h3>
+                    <input type="search" id="search-tools" placeholder="Search tool or serial..." style="max-width: 240px; padding: 8px 10px; font-size: 13px;">
+                </div>
+
                 <div id="tool-list">
                     <p style="color: var(--text-muted); font-style: italic;">No tools logged yet. Add your kit above.</p>
                 </div>
 
-                <button type="button" id="pdf-btn" class="btn-primary btn-pdf" style="display: none;">
-                    📄 Download Police & Insurance PDF Report
+                <button type="button" id="pdf-btn" class="btn btn-info" style="display: none; margin-top: 14px;">
+                    &#128196; Download Police &amp; Insurance PDF Dossier
                 </button>
             </div>
-            
-            <div style="text-align: center; margin-top: 30px;">
-                <button type="button" id="lock-btn" style="background: transparent; border: 1px solid #444; color: var(--text-muted); padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 12px;">
-                    Lock Vault / Reset Session
+
+            <div class="footer-controls">
+                <button type="button" id="lock-btn" class="btn btn-secondary btn-sm">
+                    Lock Screen
                 </button>
             </div>
         </div>
+
+        <!-- Hidden File Input for Restoring Cloud Backups -->
+        <input type="file" id="vault-file-input" accept=".json,application/json" style="display: none;">
 
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            let tools = JSON.parse(localStorage.getItem('toolshield_inventory')) || [];
+            const STORAGE_KEY_TOOLS = 'toolshield_inventory_v2';
+            const STORAGE_KEY_LEGACY = 'toolshield_inventory';
+            const STORAGE_KEY_OWNER = 'toolshield_owner_v2';
+            const STORAGE_KEY_UNLOCKED = 'toolshield_unlocked';
+            const STORAGE_KEY_BACKUP = 'toolshield_last_backup';
+            const STORAGE_KEY_DIRTY = 'toolshield_backup_dirty';
+
+            // Migrate any v1 inventory seamlessly
+            let tools = JSON.parse(localStorage.getItem(STORAGE_KEY_TOOLS));
+            if (!tools) {
+                const legacy = JSON.parse(localStorage.getItem(STORAGE_KEY_LEGACY));
+                tools = Array.isArray(legacy) ? legacy : [];
+                if (tools.length > 0) {
+                    localStorage.setItem(STORAGE_KEY_TOOLS, JSON.stringify(tools));
+                }
+            }
+
+            let owner = JSON.parse(localStorage.getItem(STORAGE_KEY_OWNER)) || {
+                name: '',
+                phone: '',
+                email: '',
+                postcode: ''
+            };
 
             const paywallScreen = document.getElementById('paywall-screen');
             const appContent = document.getElementById('app-content');
-            const bypassBtn = document.getElementById('bypass-btn');
             const restoreBtn = document.getElementById('restore-btn');
+            const paywallRestoreFileBtn = document.getElementById('paywall-restore-file-btn');
             const lockBtn = document.getElementById('lock-btn');
             const toolForm = document.getElementById('tool-form');
             const pdfBtn = document.getElementById('pdf-btn');
+            const searchInput = document.getElementById('search-tools');
+            const cloudBackupBtn = document.getElementById('cloud-backup-btn');
+            const cloudRestoreBtn = document.getElementById('cloud-restore-btn');
+            const vaultFileInput = document.getElementById('vault-file-input');
+            const ownerToggle = document.getElementById('owner-toggle');
+            const ownerForm = document.getElementById('owner-form');
+            const cancelEditBtn = document.getElementById('cancel-edit-btn');
 
-            // Check unlock status on load (also support URL auto-unlock if returning from Stripe)
+            // 1. Check unlock status & Stripe return URL parameters
             const urlParams = new URLSearchParams(window.location.search);
-            if(localStorage.getItem('toolshield_unlocked') === 'true' || urlParams.has('unlocked') || urlParams.has('success')) {
-                localStorage.setItem('toolshield_unlocked', 'true');
+            const hasStripeReturn = urlParams.has('unlocked') || urlParams.has('success') || urlParams.has('session_id');
+            if (localStorage.getItem(STORAGE_KEY_UNLOCKED) === 'true' || hasStripeReturn) {
+                localStorage.setItem(STORAGE_KEY_UNLOCKED, 'true');
+                if (hasStripeReturn && window.history.replaceState) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
                 showAppDashboard();
             }
 
-            bypassBtn.addEventListener('click', function() {
-                localStorage.setItem('toolshield_unlocked', 'true');
-                showAppDashboard();
-            });
-
+            // 2. Validate Stripe Receipt / Session Reference (Prevents trivial "1234" bypass)
             restoreBtn.addEventListener('click', function() {
                 const code = document.getElementById('order-code').value.trim();
-                if(code.length > 3) {
-                    localStorage.setItem('toolshield_unlocked', 'true');
-                    alert('Purchase restored successfully!');
+                const isValidStripeRef = /^(cs_live_|cs_test_|pi_|ch_|in_)[A-Za-z0-9_]{16,}$/.test(code);
+                if (isValidStripeRef) {
+                    localStorage.setItem(STORAGE_KEY_UNLOCKED, 'true');
+                    alert('Access unlocked! Welcome to ToolShield.');
                     showAppDashboard();
                 } else {
-                    alert('Please enter a valid order code or receipt reference.');
+                    alert('Please enter a valid Stripe receipt or checkout reference (starting with cs_, pi_, or ch_), or restore from your .toolshield.json backup file.');
                 }
             });
 
             lockBtn.addEventListener('click', function() {
-                localStorage.removeItem('toolshield_unlocked');
+                localStorage.removeItem(STORAGE_KEY_UNLOCKED);
                 paywallScreen.style.display = 'block';
                 appContent.style.display = 'none';
             });
 
+            // 3. Owner Details Toggle & Save
+            ownerToggle.addEventListener('click', function() {
+                const isHidden = ownerForm.style.display === 'none';
+                ownerForm.style.display = isHidden ? 'block' : 'none';
+                document.getElementById('owner-toggle-icon').innerHTML = isHidden ? 'Close &#9652;' : 'Edit &#9662;';
+            });
+
+            ownerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                owner = {
+                    name: document.getElementById('owner-name').value.trim(),
+                    phone: document.getElementById('owner-phone').value.trim(),
+                    email: document.getElementById('owner-email').value.trim(),
+                    postcode: document.getElementById('owner-postcode').value.trim()
+                };
+                localStorage.setItem(STORAGE_KEY_OWNER, JSON.stringify(owner));
+                markBackupDirty();
+                renderOwnerSummary();
+                ownerForm.style.display = 'none';
+                document.getElementById('owner-toggle-icon').innerHTML = 'Edit &#9662;';
+            });
+
+            function renderOwnerSummary() {
+                document.getElementById('owner-name').value = owner.name || '';
+                document.getElementById('owner-phone').value = owner.phone || '';
+                document.getElementById('owner-email').value = owner.email || '';
+                document.getElementById('owner-postcode').value = owner.postcode || '';
+
+                const summaryEl = document.getElementById('owner-summary');
+                if (owner.name || owner.phone || owner.postcode) {
+                    const parts = [owner.name, owner.phone, owner.postcode].filter(Boolean);
+                    summaryEl.textContent = 'Registered to: ' + parts.join(' • ');
+                    summaryEl.style.color = '#d0d0d0';
+                } else {
+                    summaryEl.textContent = 'Not set yet — tap Edit to add your name/company for official reports.';
+                    summaryEl.style.color = 'var(--text-muted)';
+                }
+            }
+
+            // 4. Add or Update Tool
             toolForm.addEventListener('submit', function(e) {
                 e.preventDefault();
-                const name = document.getElementById('tool-name').value;
-                const serial = document.getElementById('tool-serial').value;
-                const value = document.getElementById('tool-value').value;
+                const editId = document.getElementById('edit-tool-id').value;
+                const name = document.getElementById('tool-name').value.trim();
+                const category = document.getElementById('tool-category').value;
+                const serial = document.getElementById('tool-serial').value.trim();
+                const value = parseFloat(document.getElementById('tool-value').value || '0').toFixed(2);
+                const notes = document.getElementById('tool-notes').value.trim();
 
-                tools.push({ id: Date.now(), name, serial, value });
-                localStorage.setItem('toolshield_inventory', JSON.stringify(tools));
+                if (!name || !serial) return;
 
-                toolForm.reset();
+                if (editId) {
+                    const idx = tools.findIndex(t => String(t.id) === String(editId));
+                    if (idx !== -1) {
+                        tools[idx] = { ...tools[idx], name, category, serial, value, notes, updatedAt: new Date().toISOString() };
+                    }
+                    resetFormMode();
+                } else {
+                    tools.unshift({
+                        id: Date.now(),
+                        name,
+                        category,
+                        serial,
+                        value,
+                        notes,
+                        addedAt: new Date().toISOString()
+                    });
+                    toolForm.reset();
+                }
+
+                saveInventory();
                 renderTools();
             });
 
-            pdfBtn.addEventListener('click', function() {
-                generateInsurancePDF();
+            cancelEditBtn.addEventListener('click', resetFormMode);
+
+            function resetFormMode() {
+                toolForm.reset();
+                document.getElementById('edit-tool-id').value = '';
+                document.getElementById('form-title').textContent = 'Log New Equipment';
+                document.getElementById('save-tool-btn').textContent = 'Save to Secure Vault';
+                cancelEditBtn.style.display = 'none';
+            }
+
+            searchInput.addEventListener('input', renderTools);
+
+            function saveInventory() {
+                localStorage.setItem(STORAGE_KEY_TOOLS, JSON.stringify(tools));
+                markBackupDirty();
+            }
+
+            // 5. Cross-Device Cloud Backup & Restore
+            function markBackupDirty() {
+                if (tools.length > 0) {
+                    localStorage.setItem(STORAGE_KEY_DIRTY, 'true');
+                }
+                updateBackupBanner();
+            }
+
+            function updateBackupBanner() {
+                const banner = document.getElementById('backup-banner');
+                const statusText = document.getElementById('backup-status-text');
+                const isDirty = localStorage.getItem(STORAGE_KEY_DIRTY) === 'true';
+                const lastBackup = localStorage.getItem(STORAGE_KEY_BACKUP);
+
+                if (tools.length === 0 && !lastBackup) {
+                    banner.className = 'backup-banner warning';
+                    statusText.innerHTML = '<strong>&#9729;&#65039; Cloud Vault Ready:</strong> Log your tools below, then tap <em>Save Cloud Backup</em> to store a copy in Google Drive or iCloud.';
+                } else if (isDirty || !lastBackup) {
+                    banner.className = 'backup-banner warning';
+                    statusText.innerHTML = '<strong>&#9888;&#65039; Unsaved Cloud Backup:</strong> You have recent changes. Save a backup to Google Drive / iCloud so you never lose your list if your phone is lost or stolen.';
+                } else {
+                    banner.className = 'backup-banner safe';
+                    statusText.innerHTML = '<strong>&#9989; Vault Backed Up:</strong> Last saved on ' + escapeHTML(lastBackup) + '. Keep this file in your Google Drive or iCloud.';
+                }
+            }
+
+            cloudBackupBtn.addEventListener('click', async function() {
+                const payload = {
+                    app: 'ToolShield',
+                    version: 2,
+                    exportedAt: new Date().toISOString(),
+                    unlocked: localStorage.getItem(STORAGE_KEY_UNLOCKED) === 'true',
+                    owner: owner,
+                    tools: tools
+                };
+
+                const jsonString = JSON.stringify(payload, null, 2);
+                const dateStamp = new Date().toISOString().slice(0, 10);
+                const fileName = `ToolShield-Vault-Backup-${dateStamp}.toolshield.json`;
+                const blob = new Blob([jsonString], { type: 'application/json' });
+
+                let sharedSuccessfully = false;
+
+                // Use native mobile Share Sheet if supported (allows direct Save to Google Drive / iCloud / OneDrive)
+                if (navigator.canShare && navigator.share) {
+                    try {
+                        const file = new File([blob], fileName, { type: 'application/json' });
+                        if (navigator.canShare({ files: [file] })) {
+                            await navigator.share({
+                                title: 'ToolShield Vault Backup',
+                                text: 'Save this ToolShield vault backup file to your Google Drive, iCloud Drive, or Files.',
+                                files: [file]
+                            });
+                            sharedSuccessfully = true;
+                        }
+                    } catch (err) {
+                        if (err.name === 'AbortError') return; // User cancelled share dialog
+                    }
+                }
+
+                // Fallback standard file download (Desktop / browsers without file-share)
+                if (!sharedSuccessfully) {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }
+
+                const nowLabel = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+                localStorage.setItem(STORAGE_KEY_BACKUP, nowLabel);
+                localStorage.setItem(STORAGE_KEY_DIRTY, 'false');
+                updateBackupBanner();
             });
+
+            cloudRestoreBtn.addEventListener('click', () => vaultFileInput.click());
+            paywallRestoreFileBtn.addEventListener('click', () => vaultFileInput.click());
+
+            vaultFileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (!data || !Array.isArray(data.tools)) {
+                            throw new Error('Invalid backup format');
+                        }
+
+                        if (tools.length > 0) {
+                            const confirmOverwrite = confirm(
+                                `This backup contains ${data.tools.length} tool(s). Replace your current ${tools.length} tool(s) with this backup?`
+                            );
+                            if (!confirmOverwrite) return;
+                        }
+
+                        tools = data.tools;
+                        if (data.owner && typeof data.owner === 'object') {
+                            owner = { ...owner, ...data.owner };
+                            localStorage.setItem(STORAGE_KEY_OWNER, JSON.stringify(owner));
+                        }
+
+                        localStorage.setItem(STORAGE_KEY_TOOLS, JSON.stringify(tools));
+                        localStorage.setItem(STORAGE_KEY_UNLOCKED, 'true');
+                        localStorage.setItem(STORAGE_KEY_DIRTY, 'false');
+                        localStorage.setItem(
+                            STORAGE_KEY_BACKUP,
+                            new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+                        );
+
+                        alert(`Vault restored successfully! ${tools.length} item(s) loaded.`);
+                        showAppDashboard();
+                    } catch (err) {
+                        alert('Could not restore file. Please select a valid .toolshield.json backup file.');
+                    } finally {
+                        vaultFileInput.value = '';
+                    }
+                };
+                reader.readAsText(file);
+            });
+
+            // 6. Safe HTML Escaping & Rendering
+            function escapeHTML(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
 
             function showAppDashboard() {
                 paywallScreen.style.display = 'none';
                 appContent.style.display = 'block';
+                renderOwnerSummary();
+                updateBackupBanner();
                 renderTools();
             }
 
+            window.editTool = function(id) {
+                const tool = tools.find(t => String(t.id) === String(id));
+                if (!tool) return;
+                document.getElementById('edit-tool-id').value = tool.id;
+                document.getElementById('tool-name').value = tool.name || '';
+                document.getElementById('tool-category').value = tool.category || 'Power Tools';
+                document.getElementById('tool-serial').value = tool.serial || '';
+                document.getElementById('tool-value').value = tool.value || '';
+                document.getElementById('tool-notes').value = tool.notes || '';
+                document.getElementById('form-title').textContent = 'Edit Equipment';
+                document.getElementById('save-tool-btn').textContent = 'Update Equipment';
+                cancelEditBtn.style.display = 'inline-flex';
+                document.getElementById('tool-form').scrollIntoView({ behavior: 'smooth' });
+            };
+
             window.deleteTool = function(id) {
-                tools = tools.filter(t => t.id !== id);
-                localStorage.setItem('toolshield_inventory', JSON.stringify(tools));
+                const tool = tools.find(t => String(t.id) === String(id));
+                if (!tool) return;
+                if (!confirm(`Remove "${tool.name}" from your vault?`)) return;
+                tools = tools.filter(t => String(t.id) !== String(id));
+                saveInventory();
                 renderTools();
-            }
+            };
 
             function renderTools() {
                 const listEl = document.getElementById('tool-list');
+                const query = (searchInput.value || '').toLowerCase().trim();
+
+                // Update top summary counters
+                const totalSum = tools.reduce((acc, t) => acc + (parseFloat(t.value) || 0), 0);
+                document.getElementById('stat-count').textContent = tools.length;
+                document.getElementById('stat-total').textContent = '£' + totalSum.toLocaleString('en-GB', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
 
                 if (tools.length === 0) {
                     listEl.innerHTML = '<p style="color: var(--text-muted); font-style: italic;">No tools logged yet. Add your kit above.</p>';
@@ -367,96 +917,171 @@
                     return;
                 }
 
-                listEl.innerHTML = '';
-                tools.forEach(tool => {
-                    listEl.innerHTML += `
-                        <div class="tool-item">
-                            <div class="tool-info">
-                                <b>${tool.name}</b><br>
-                                <span style="font-size: 13px; color: var(--text-muted);">S/N: ${tool.serial} | Value: £${tool.value}</span>
+                const filtered = query
+                    ? tools.filter(t =>
+                        (t.name || '').toLowerCase().includes(query) ||
+                        (t.serial || '').toLowerCase().includes(query) ||
+                        (t.category || '').toLowerCase().includes(query)
+                    )
+                    : tools;
+
+                if (filtered.length === 0) {
+                    listEl.innerHTML = '<p style="color: var(--text-muted); font-style: italic;">No matching tools found.</p>';
+                    pdfBtn.style.display = 'block';
+                    return;
+                }
+
+                listEl.innerHTML = filtered.map(tool => `
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            ${tool.category ? `<span class="badge-cat">${escapeHTML(tool.category)}</span><br>` : ''}
+                            <b>${escapeHTML(tool.name)}</b>
+                            <div class="tool-meta">
+                                S/N: <strong>${escapeHTML(tool.serial)}</strong> &bull; Value: <strong>&pound;${parseFloat(tool.value || 0).toFixed(2)}</strong>
+                                ${tool.notes ? `<br><span style="color:#999;">Notes: ${escapeHTML(tool.notes)}</span>` : ''}
                             </div>
-                            <button type="button" class="btn-danger" onclick="deleteTool(${tool.id})">Remove</button>
                         </div>
-                    `;
-                });
+                        <div class="tool-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="editTool('${escapeHTML(tool.id)}')">Edit</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteTool('${escapeHTML(tool.id)}')">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
 
                 pdfBtn.style.display = 'block';
             }
 
+            // 7. Insurer & Police Multi-Page PDF Generator (Auto-Wrapping Columns)
+            pdfBtn.addEventListener('click', generateInsurancePDF);
+
             function generateInsurancePDF() {
+                if (!window.jspdf) {
+                    alert('PDF engine is still loading or you are offline. Reconnect briefly to generate the PDF.');
+                    return;
+                }
+
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF();
+                const dossierRef = 'TS-' + Date.now().toString(36).toUpperCase();
 
-                // Header Banner
-                doc.setFillColor(18, 18, 18);
-                doc.rect(0, 0, 210, 40, "F");
+                function drawHeader() {
+                    doc.setFillColor(18, 18, 18);
+                    doc.rect(0, 0, 210, 36, 'F');
 
-                doc.setTextColor(255, 152, 0);
-                doc.setFontSize(22);
-                doc.text("TOOLSHIELD", 14, 22);
+                    doc.setTextColor(255, 152, 0);
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(21);
+                    doc.text('TOOLSHIELD', 14, 19);
 
-                doc.setTextColor(200, 200, 200);
+                    doc.setTextColor(210, 210, 210);
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(9.5);
+                    doc.text('OFFICIAL TRADE ASSET & INSURANCE DOSSIER', 14, 27);
+
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFontSize(9);
+                    doc.text(`Dossier Ref: ${dossierRef}`, 196, 19, { align: 'right' });
+                    doc.text(`Date: ${new Date().toLocaleDateString('en-GB')}`, 196, 27, { align: 'right' });
+                }
+
+                function drawTableHeader(startY) {
+                    doc.setFillColor(235, 235, 235);
+                    doc.rect(14, startY, 182, 9, 'F');
+                    doc.setTextColor(30, 30, 30);
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(9.5);
+                    doc.text('Equipment / Model & Notes', 17, startY + 6);
+                    doc.text('Serial / ID', 115, startY + 6);
+                    doc.text('Value (GBP)', 193, startY + 6, { align: 'right' });
+                    return startY + 13;
+                }
+
+                drawHeader();
+
+                // Policyholder Block
+                let y = 44;
+                doc.setTextColor(40, 40, 40);
+                doc.setFont('helvetica', 'bold');
                 doc.setFontSize(10);
-                doc.text("OFFICIAL TRADE ASSET & INSURANCE DOSSIER", 14, 30);
+                doc.text('Registered Owner / Policyholder:', 14, y);
+                doc.setFont('helvetica', 'normal');
+                const ownerLine = [
+                    owner.name || 'Not Specified',
+                    owner.phone ? `Tel: ${owner.phone}` : '',
+                    owner.email ? `Email: ${owner.email}` : '',
+                    owner.postcode ? `Postcode: ${owner.postcode}` : ''
+                ].filter(Boolean).join('  |  ');
+                const wrappedOwner = doc.splitTextToSize(ownerLine, 182);
+                doc.text(wrappedOwner, 14, y + 5);
+                y += 5 + wrappedOwner.length * 5 + 4;
 
-                // Metadata
-                doc.setTextColor(50, 50, 50);
-                doc.setFontSize(11);
-                doc.text(`Generated On: ${new Date().toLocaleDateString('en-GB')}`, 14, 52);
-                doc.text(`Status: Verified Secure Vault Inventory`, 14, 58);
+                y = drawTableHeader(y);
 
-                // Table Headers
-                let y = 70;
-                doc.setFillColor(240, 240, 240);
-                doc.rect(14, y, 182, 10, "F");
-                doc.setFont("helvetica", "bold");
-                doc.text("Tool Description / Model", 18, y + 7);
-                doc.text("Serial Number", 110, y + 7);
-                doc.text("Value (£)", 170, y + 7);
-
-                // Tool Rows
-                y += 10;
-                doc.setFont("helvetica", "normal");
                 let totalValue = 0;
 
-                tools.rows = tools.forEach ? tools : [];
                 tools.forEach((tool) => {
-                    if (y > 250) {
-                        doc.addPage();
-                        y = 20;
-                    }
-                    totalValue += parseFloat(tool.value || 0);
-                    
-                    doc.text(tool.name, 18, y + 8);
-                    doc.text(tool.serial, 110, y + 8);
-                    doc.text(`£${tool.value}`, 170, y + 8);
+                    const val = parseFloat(tool.value || 0);
+                    totalValue += val;
 
-                    doc.setDrawColor(220, 220, 220);
-                    doc.line(14, y + 12, 196, y + 12);
-                    y += 14;
+                    const descLines = doc.splitTextToSize(
+                        `${tool.name}${tool.category ? ' [' + tool.category + ']' : ''}${tool.notes ? ' — ' + tool.notes : ''}`,
+                        92
+                    );
+                    const serialLines = doc.splitTextToSize(String(tool.serial || 'N/A'), 48);
+                    const lineCount = Math.max(descLines.length, serialLines.length);
+                    const rowHeight = lineCount * 4.8 + 5;
+
+                    if (y + rowHeight > 262) {
+                        doc.addPage();
+                        drawHeader();
+                        y = drawTableHeader(44);
+                    }
+
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(25, 25, 25);
+                    doc.text(descLines, 17, y);
+                    doc.text(serialLines, 115, y);
+                    doc.text(`£${val.toFixed(2)}`, 193, y, { align: 'right' });
+
+                    doc.setDrawColor(225, 225, 225);
+                    doc.line(14, y + rowHeight - 3, 196, y + rowHeight - 3);
+                    y += rowHeight;
                 });
 
-                // Total Summary
-                y += 5;
-                doc.setFont("helvetica", "bold");
-                doc.text(`Total Insured Value: £${totalValue.toFixed(2)}`, 140, y + 8);
+                // Totals Box
+                if (y + 22 > 268) {
+                    doc.addPage();
+                    drawHeader();
+                    y = 48;
+                }
+                y += 4;
+                doc.setFillColor(245, 245, 245);
+                doc.rect(110, y, 86, 12, 'F');
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                doc.setTextColor(18, 18, 18);
+                doc.text(`Total Items: ${tools.length}`, 114, y + 8);
+                doc.text(`£${totalValue.toFixed(2)}`, 193, y + 8, { align: 'right' });
 
-                // Footer Disclaimer in PDF
-                doc.setFont("helvetica", "italic");
-                doc.setFontSize(8);
-                doc.setTextColor(130, 130, 130);
-                doc.text(
-                    "Disclaimer: ToolShield is an independent registry tool. Payouts and recovery outcomes depend on individual policy terms.", 
-                    14, 275, 
-                    { maxWidth: 180 }
-                );
+                // Page Numbers & Disclaimer on Every Page
+                const pageCount = doc.internal.getNumberOfPages();
+                for (let i = 1; i <= pageCount; i++) {
+                    doc.setPage(i);
+                    doc.setFont('helvetica', 'italic');
+                    doc.setFontSize(7.5);
+                    doc.setTextColor(130, 130, 130);
+                    doc.text(
+                        'Disclaimer: ToolShield is an independent digital asset registry tool. Payouts and recovery outcomes depend on individual policy terms and insurer verification.',
+                        14,
+                        280,
+                        { maxWidth: 155 }
+                    );
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(`Page ${i} of ${pageCount}`, 196, 284, { align: 'right' });
+                }
 
-                doc.setFont("helvetica", "normal");
-                doc.setFontSize(9);
-                doc.setTextColor(150, 150, 150);
-                doc.text("ToolShield Digital Asset Protection - Certified Inventory Record", 14, 285);
-
-                doc.save("ToolShield-Insurance-Dossier.pdf");
+                doc.save(`ToolShield-Insurance-Dossier-${new Date().toISOString().slice(0, 10)}.pdf`);
             }
         });
     </script>
